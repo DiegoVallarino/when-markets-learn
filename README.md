@@ -3,7 +3,7 @@
 **Artificial Intelligence, Original Research, and the Informational Role of Prices**
 Diego Vallarino · Working Paper · December 2026
 
-**Live page:** `https://YOUR-USERNAME.github.io/when-markets-learn/` *(replace with your GitHub Pages URL)*
+**Live page:** https://diegovallarino.github.io/when-markets-learn/
 
 ---
 
