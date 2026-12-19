@@ -65,16 +65,6 @@ The recalibration lab and the reasoning traces are illustrative reconstructions.
 | `N` | Show or hide speaker notes |
 | `Esc` | Exit presentation mode |
 
-## Running locally
-
-Download `index.html` and open it in any modern browser. Nothing needs to be installed. An internet connection is needed only for web fonts and MathJax, which loads from `cdn.jsdelivr.net` to render equations.
-
-## Publishing with GitHub Pages
-
-1. Create a public repository and upload `index.html` (and this `README.md`) to the root of the `main` branch.
-2. Go to **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-3. After a minute or two, the page is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
-
 ## Citation
 
 ```bibtex
