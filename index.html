@@ -204,7 +204,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
 <section id="hero" data-t="Title">
   <canvas id="heroCanvas"></canvas>
   <div class="wrap">
-    <div class="wp">● Working Paper · December 2026</div>
+    <div class="wp">● Working Paper · V4 · December 2026</div>
     <h1>When Markets<br><span class="grad">Learn from Themselves</span></h1>
     <p class="sub">Artificial Intelligence, Original Research, and the Informational Role of Prices</p>
     <div class="author">
@@ -212,7 +212,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
       <div><div style="font:600 18px 'Space Grotesk'">Diego Vallarino</div><div class="small">Inter-American Development Bank · Washington, D.C. · ORCID 0009-0003-9166-1874</div></div>
     </div>
     <p class="disclaimer">The views expressed are solely those of the author, written in a personal academic capacity, and do not necessarily reflect the views of the Inter-American Development Bank, its Board of Directors, or the countries they represent.</p>
-    <div class="scrollhint">↓ scroll to explore · press <b>P</b> for presentation mode · every chart on this page is computed live from the paper's model</div>
+    <div class="btnrow" style="margin-top:22px"><a class="btn" href="#compression">Explore the reversal ↓</a><a class="btn" href="./paper/main.pdf">Read paper · PDF</a><a class="btn" href="https://github.com/DiegoVallarino/when-markets-learn">GitHub</a></div><div class="scrollhint">↓ scroll to explore · press <b>P</b> for presentation mode · live simulations and archived estimates</div>
   </div>
 </section>
 
@@ -220,16 +220,16 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
 <section id="tldr" data-t="Overview">
 <div class="wrap">
   <div class="kicker">00 · The paper in one minute</div>
-  <p class="statement rv">AI lowers the cost of <em>processing</em> public information, not of <em>producing</em> new information. For what prices reveal, what matters about AI is not how <s>biased</s> its forecasts are, but how <em>predictable</em> they are.</p>
+<p class="statement rv">A less accurate AI forecast can make the price <em>more accurate</em> while leaving outside observers <em>less informed</em>.</p>
   <div class="grid4 rv" style="margin-top:40px">
-    <div class="card"><span class="tag c-info">Result 1 · Invariance</span><h4>Biased ≠ uninformative</h4><p class="small">Compression, level bias, recycling of past prices or abstention at a known rate make prices <b>less accurate but exactly as informative</b>: an observer who knows the mapping can undo it.</p></div>
-    <div class="card"><span class="tag c-noise">Result 2 · Destruction</span><h4>Two channels only</h4><p class="small">Information is lost through (i) less original research and (ii) the <b>common unpredictable</b> part of AI behavior: errors that act as noise trading, or unobserved execution that garbles the price.</p></div>
-    <div class="card"><span class="tag c-res">Result 3 · Incentives</span><h4>Behavioral regret</h4><p class="small">The private value of research contains a regret term: a <b>less accurate AI crowds research back in</b>. Cheaper AI and better AI have different, even opposite, effects.</p></div>
+    <div class="card"><span class="tag c-info">Result 1 · Invariance</span><h4>Biased ≠ uninformative</h4><p class="small">Compression, level bias, recycling of past prices or abstention at a known rate can change accuracy while <b>preserving information at fixed research</b>: an observer who knows the mapping can undo it.</p></div>
+    <div class="card"><span class="tag c-noise">Result 2 · Destruction</span><h4>Sources of information loss</h4><p class="small">Information is lost through (i) less original research and (ii) the <b>common unpredictable</b> part of AI behavior: errors that act as noise trading, or unobserved execution that garbles the price.</p></div>
+<div class="card"><span class="tag c-res">Result 3 · Incentives</span><h4>Research can fall first</h4><p class="small">Mild compression may shrink trading gains. At higher intensities, errors make research more attractive.</p></div>
     <div class="card"><span class="tag c-vi">Result 4 · Externality</span><h4>Outside users</h4><p class="small">Firms, lenders and policymakers read prices without paying for research. The private research share can be <b>too high or too low</b> relative to a planner.</p></div>
   </div>
   <div class="grid3 rv" style="margin-top:22px">
     <div class="card stat"><div class="num c-ai" data-count="24" data-suffix="%">0</div><div class="lbl">of LLM squared forecast error removed out-of-sample by linear recalibration (5 open-weight models)</div></div>
-    <div class="card stat"><div class="num c-noise" data-count="6" data-suffix=" / 9">0</div><div class="lbl">DeepSeek-R1 requests that exhausted the token budget — even after computing a near-exact posterior</div></div>
+    <div class="card stat"><div class="num c-noise" data-count="6" data-suffix=" / 9">0</div><div class="lbl">DeepSeek-R1 requests that exhausted the token budget. Three unfinished assisted traces contain near-oracle calculations.</div></div>
     <div class="card stat"><div class="num c-res" data-count="70" data-suffix="%">0</div><div class="lbl">smaller price response to order flow at average overlapping-wallet activity, in 14.6 million Polymarket trades</div></div>
   </div>
   <div class="toc rv">
@@ -290,8 +290,8 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
   <h3 class="rv">Four contributions</h3>
   <div class="grid2 rv">
     <div class="card"><span class="tag c-info">Theory of price informativeness</span><p class="small">Separates technologies that <b>process</b> public information from technologies that <b>produce</b> it, and proves that once distortions enter the price law through known coefficients, only the supply of original signals governs what prices reveal. Yields an exact decomposition of pricing error into irrecoverable and reversible parts.</p></div>
-    <div class="card"><span class="tag c-ai">Economics of AI in markets</span><p class="small">Identifies <b>predictability</b> — not accuracy, not correlation — as the property of AI behavior that determines information loss, and gives a formal treatment of AI <b>execution risk</b>: a reasoning system that does not deliver a decision in time garbles prices.</p></div>
-    <div class="card"><span class="tag c-res">Information acquisition</span><p class="small">A <b>behavioral-regret channel</b> through which miscalibrated AI raises, rather than lowers, the private value of original research: improvements in AI accuracy and reductions in AI cost have different, possibly opposite, consequences.</p></div>
+    <div class="card"><span class="tag c-ai">Economics of AI in markets</span><p class="small">Identifies <b>predictability</b> — not accuracy, not correlation — as the property of AI behavior that determines information loss, and gives a formal treatment of AI <b>execution risk</b>: hidden variation in aggregate execution can garble prices.</p></div>
+<div class="card"><span class="tag c-res">Information acquisition</span><p class="small">A smaller quote discrepancy can reduce the value of research before forecast errors become expensive enough to reverse that effect.</p></div>
     <div class="card"><span class="tag c-vi">Evidence</span><p class="small">Two distinct operational frictions in language models: systematic compression only partly removed by recalibration, and a reasoning model that computes a near-exact posterior without converting it into a final decision. In Polymarket, activity-based (not directional) dependence is associated with weaker price responses to flow.</p></div>
   </div>
   <h3 class="rv">Where the paper sits</h3>
@@ -389,7 +389,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
 <section id="invariance" data-t="Invariance">
 <div class="wrap">
   <div class="kicker">03 · Proposition 1 — Invariance</div>
-  <h2 class="rv">Predictable AI makes prices <span class="c-noise">wrong</span>, not <span class="c-info">uninformative</span></h2>
+<h2 class="rv">A different quote can carry <span class="c-info">the same information</span></h2>
   <div class="prop rv"><div class="ptitle">Proposition 1 · Invariance under predictable AI behavior</div>
   Fix the research share \(x\), the fundamental process, signal precision, risk aversion and noise. For any two admissible vectors \((\beta_0,\beta_1,r,q)\) and \((\beta_0',\beta_1',r',q')\) with \(B,B'\neq0\), the price filtrations reveal the same innovation history. Hence \(V\) and the conditional mutual information \(\tfrac12\log(P/V)\) do not depend on compression, level bias, recycling or a known execution share. Moreover \(V(x)\) is strictly decreasing in \(x\) and \(V(0)=1\).</div>
   <p class="rv"><b>Proof idea.</b> \(m_t\) and \(p_{t-1}\) are public, so the observer computes \(\zeta_t=[p_t-(1+C-A)m_t-Ap_{t-1}]/B\). Inversion works period by period; the Kalman precision \(H\) never involves \((\beta_0,\beta_1,r,q)\). Simple version: if \(p_t=a f_t\) with known \(a\neq0\), then \(\mathcal M=(1-a)^2\) can be huge while dividing by \(a\) recovers \(f_t\) exactly.</p>
@@ -426,7 +426,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
   </div>
 
   <div class="prop rv"><div class="ptitle">Corollary 1 · Thin original-information margin</div>
-  Near the no-research boundary, \(1-V(x)=\dfrac{x^2}{Q\gamma^2R^2\sigma_u^2}+O(x^4)\). The first researchers add information only at <b>second order</b>, so the informational cost of substitution toward AI is concentrated at high adoption rates rather than spread evenly — visible as the cliff on the right of the curve in the next section.</div>
+  Near the no-research boundary, \(1-V(x)=\dfrac{x^2}{Q\gamma^2R^2\sigma_u^2}+O(x^4)\). The first researchers add information only at <b>second order</b>. The expansion describes the local slope near zero research.</div>
   <details class="notes"><summary>Speaker notes</summary><p>Demo order: (1) start at Rational AI; (2) click LLM-like — the cyan price becomes biased and sluggish, pricing error rises, but V stays at its theoretical value and the green line is unchanged; (3) click Monoculture shock — now V rises and the green line drifts away from the truth. (4) Move the AI share to 90% to show the cliff.</p></details>
 </div>
 </section>
@@ -469,7 +469,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
 
   <div class="prop rv"><div class="ptitle">Corollary 2 · Information per unit of order flow (the testable implication)</div>
   \[ \frac{\partial \hat f_t}{\partial\zeta_t}=G=\frac{LP}{L^2(P+R)+\sigma_u^2+w_A^2\sigma_\varepsilon^2}. \]
-  Invariant to compression, bias, recycling and known abstention; <b>strictly decreasing in the common non-fundamental component of order flow</b>. A Kyle-type statement: the more of the flow that carries common variation unrelated to the fundamental, the less a unit of flow says about the fundamental. → Tested in Polymarket.</div>
+At fixed research loading and prior variance, additional common order noise lowers the informational response G. Polymarket measures a different object, a predictive price slope.</div>
   <details class="notes"><summary>Speaker notes</summary><p>Left widget: show the predictable curve, then slide σε. Right widget: increase the spread to show the two candidate innovations separating; information lost goes from zero to about 1.2–1.5% at large spreads. Then read the monoculture callout — that is the line people remember.</p></details>
 </div>
 </section>
@@ -495,10 +495,10 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
   The research premium weakly increases relative to a rational processor iff \(\mathcal B\ge\frac{V-V_H}{V_H}(\mathcal D_r-\mathcal D_b)\).</div>
   <div class="grid3 rv">
     <div class="card"><span class="tag c-info">Information</span><p class="small">The familiar value of a private signal: variance falls from \(V\) to \(V_H\).</p></div>
-    <div class="card"><span class="tag c-ai">Distortion</span><p class="small">Predictable AI distortion pushes the price away from the public posterior; a better-informed trader can exploit the gap.</p></div>
-    <div class="card"><span class="tag c-res">Behavioral regret · new</span><p class="small">The expected cost of acting on a miscalibrated AI forecast. A worse AI makes the AI user worse off, so research becomes relatively more attractive.</p></div>
+    <div class="card"><span class="tag c-ai">Distortion</span><p class="small">Predictable AI behavior can narrow or widen the gap between the quote and the public posterior; a better-informed trader can exploit the gap.</p></div>
+    <div class="card"><span class="tag c-res">Behavioral regret · new</span><p class="small">The expected cost of acting on a miscalibrated AI forecast. This cost can offset a decline in the gains from research.</p></div>
   </div>
-  <p class="rv" style="margin-top:22px"><b>Technology choice.</b> Research costs \(c\sim F_c\) (uniform on \([0,\bar c]\)); AI costs \(c_A\). A trader researches if \(c\le\Delta(x)+c_A\), so the equilibrium research share solves \(x=T(x)\equiv F_c(\Delta(x)+c_A)\). Cheaper AI lowers research one-for-one; worse AI raises it through regret. <b>Improvements in AI accuracy and reductions in AI cost are not the same thing.</b></p>
+  <p class="rv" style="margin-top:22px"><b>Technology choice.</b> Research costs \(c\sim F_c\) (uniform on \([0,\bar c]\)); AI costs \(c_A\). A trader researches if \(c\le\Delta(x)+c_A\), so the equilibrium research share solves \(x=T(x)\equiv F_c(\Delta(x)+c_A)\). Cheaper AI lowers the research cutoff directly. Forecast errors affect both regret and trading gains. <b>Improvements in AI accuracy and reductions in AI cost are not the same thing.</b></p>
 
   <div class="card glow rv">
     <h3 style="margin-top:0">⚖️ Equilibrium technology simulator</h3>
@@ -535,7 +535,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
   </table></div>
   <p class="small rv">Across 71 scenarios with 201 shares each, 71 fixed points are detected and 63 are locally stable; clearing and Riccati residuals are below 10⁻¹⁵, and 22 Monte Carlo configurations match the analytics within 2.5 simulation standard errors.</p>
 
-  <h3 class="rv" id="planner">Proposition 4 · An informational externality</h3>
+  <h3 class="rv" id="planner">Proposition 5 · An informational externality</h3>
   <p class="rv">Add an outside decision-maker who does not trade but minimizes \(\lambda\,\mathbb E[(a_t-f_t)^2]\): its loss is \(\lambda V(x)\). The planner criterion is \(W_\lambda(x)=W_0(x)-\lambda V(x)\), and at the private equilibrium</p>
   <div class="eq rv">\[ W_\lambda'(x^*)=x^*U_H'(x^*)+(1-x^*)U_A'(x^*)-\lambda V'(x^*). \]</div>
   <div class="card glow rv">
@@ -557,6 +557,21 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
 </section>
 
 <!-- ============ LLM EVIDENCE ============ -->
+<section id="compression" data-t="Compression">
+<div class="wrap">
+<div class="kicker">06A · Proposition 4 &amp; Corollary 3</div>
+<h2>Can prices improve while <span class="c-ai">revealing less?</span></h2>
+<p class="lead">When the market reacts too strongly to noise orders, a small forecast error can bring the quote closer to fundamentals. Researchers then have less to gain from trading on private information.</p>
+<div class="card glow">
+<div class="btnrow"><button class="btn" id="fixedMode">Hold research at 50%</button><button class="btn" id="eqMode">Let research adjust</button></div>
+<label for="compressionT" style="display:block;margin-top:24px">Compression intensity &nbsp; <b class="c-ai" id="levelT"></b></label>
+<input id="compressionT" type="range" min="0" max="200" value="20" style="width:100%">
+<div style="display:flex;justify-content:space-between" class="small"><span>Rational processing</span><span>Full compression</span></div>
+<div id="pureGrid" class="grid3" style="margin:24px 0"></div>
+<div class="callout" id="pureRead" aria-live="polite"></div>
+<p class="small" id="pureInfo"></p>
+<p class="small">Each chart has its own vertical scale. The dotted line marks the rational benchmark. Lower filtering variance means more information. Level bias and recycling are off. Full execution, zero common error, uniform research costs from 0 to 0.30 and AI cost 0.005. The equilibrium curve follows a static root at each intensity.</p>
+</div></div></section>
 <section id="llm" data-t="LLM evidence">
 <div class="wrap">
   <div class="kicker">07 · Evidence from language models</div>
@@ -725,8 +740,8 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
       <canvas id="oosCanvas" height="260"></canvas>
     </div>
   </div>
-  <div class="callout hot rv"><b>What this is — and is not.</b> The pattern is what Corollary 2 predicts if activity dependence proxies for common non-fundamental flow. It is <b>not a test of AI adoption</b>: liquidity provision, heterogeneous price impact and common news can generate the same sign. It is informative that the effect is carried by <i>overlap in trading occasions</i> (CAD), not agreement in direction (CDD), which is smaller and specification-sensitive.</div>
-  <details class="notes"><summary>Speaker notes</summary><p>Walk through the CAD/CDD construction slowly. Then drag the CAD slider from 0 to the mean of 5.6 — the price impact of a unit of flow shrinks about 70%. Close with the honesty slide: proxy, not AI labels.</p></details>
+<div class="card rv"><h3>How much survives richer controls?</h3><p>The CAD × flow estimate shrinks by 51% when the flow slope varies with trading conditions. All four regressions use 203,650 observations. Bars show absolute magnitudes. Intervals use market and date clustering.</p><div style="margin:18px 0"><b>Original</b> &nbsp; -0.001579 <span class="small"> · 95% CI [-0.001927, -0.001232]</span><div style="height:8px;border-radius:5px;background:#5dd8ff;width:100.0%"></div></div><div style="margin:18px 0"><b>Activity</b> &nbsp; -0.001306 <span class="small"> · 95% CI [-0.001616, -0.000996]</span><div style="height:8px;border-radius:5px;background:#5dd8ff;width:82.71057631412287%"></div></div><div style="margin:18px 0"><b>Activity and concentration</b> &nbsp; -0.001230 <span class="small"> · 95% CI [-0.001531, -0.000928]</span><div style="height:8px;border-radius:5px;background:#5dd8ff;width:77.897403419886%"></div></div><div style="margin:18px 0"><b>All ten controls</b> &nbsp; -0.000767 <span class="small"> · 95% CI [-0.001055, -0.000479]</span><div style="height:8px;border-radius:5px;background:#5dd8ff;width:48.575047498416716%"></div></div></div><div class="callout hot rv"><b>What does a price slope measure?</b> The observed predictive slope can change with liquidity or common news. Even in the model, quote impact B can move with no change in the posterior response G. Wallet data cannot identify AI use.</div>
+<details class="notes"><summary>Speaker notes</summary>Distinguish the 70% fitted contrast across overlap levels from the 51% attenuation across specifications.</details>
 </div>
 </section>
 
@@ -737,9 +752,9 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
   <h2 class="rv">What changes in practice</h2>
   <div class="grid2 rv">
     <div class="card"><span class="tag c-info">Measuring efficiency</span><h4>Use recoverability, not calibration</h4><p class="small">A market can become quieter and more biased while remaining exactly as informative. Calibration, dispersion, volatility and spectral concentration of errors do not by themselves identify information loss. The right statistic is whether the price history still permits recovery of fundamentals (cf. Bai, Philippon &amp; Savov, 2016).</p></div>
-    <div class="card"><span class="tag c-ai">Disclosure</span><h4>Disclose the mapping, not the usage</h4><p class="small">The relevant disclosure is whether the mapping from information to orders is stable and knowable, and whether execution is observable. Reporting aggregate AI-originated order activity converts garbling (Prop. 2b) into harmless known abstention (Prop. 1).</p></div>
+    <div class="card"><span class="tag c-ai">Disclosure</span><h4>Disclose the mapping, not the usage</h4><p class="small">The relevant disclosure is whether the mapping from information to orders is stable and knowable, and whether execution is observable. Revealing the execution share under the model assumptions converts garbling (Prop. 2b) into harmless known abstention (Prop. 1).</p></div>
     <div class="card"><span class="tag c-noise">System design</span><h4>Execution reliability has social value</h4><p class="small">Evaluating AI trading systems only on the accuracy of completed forecasts misses a separate margin: whether forecasts become actionable orders at all. Bounded latency has informational value beyond its private value (cf. Budish, Cramton &amp; Shim, 2015).</p></div>
-    <div class="card"><span class="tag c-res">Information production</span><h4>Cheaper AI is not the threat; better AI may be</h4><p class="small">Through behavioral regret, an inaccurate AI keeps research valuable. As accuracy improves the regret term shrinks, so the supply of original signals depends on how fast accuracy improves relative to cost. Outside users benefit from research they do not pay for.</p></div>
+<div class="card"><span class="tag c-res">Information production</span><h4>Track research incentives</h4><p class="small">A mild forecast distortion can reduce the return to research. Larger errors increase the cost of delegation and can reverse this effect.</p></div>
   </div>
 
   <h3 class="rv" id="limits">Limitations</h3>
@@ -750,7 +765,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
 
   <div class="card glow rv" style="margin-top:34px;text-align:center;padding:46px 30px">
     <div class="kicker" style="justify-content:center">Conclusion</div>
-    <p class="statement" style="margin:0 auto">The informational consequences of AI in markets depend not on forecast accuracy alone, but on the <em>predictability</em> of its behavior, the <em>reliability</em> with which it converts information into orders, and <span class="c-res">who still pays for original information</span>.</p>
+<p class="statement" style="margin:0 auto">The price can track fundamentals more closely even as <em>fewer traders pay to discover them</em>.</p>
   </div>
 </div>
 </section>
@@ -764,7 +779,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:40px 0}
     <details><summary>Isn't the invariance result just “a known affine transformation is invertible”?</summary><p>The algebra is simple by design; the content is economic. The transformation is dynamic — the AI forecast depends on the prior and on yesterday's price — and it covers abstention at a known rate. The proposition tells us which empirically documented AI distortions (compression, bias, recycling, known abstention) are in the invertible class and which (common unpredictable error, unobserved execution) are not. It also separates pricing error into an irrecoverable and a reversible part that depend on different equilibrium margins.</p></details>
     <details><summary>Doesn't correlation across AI models — monoculture — destroy information?</summary><p>Only through the common component that cannot be predicted from public information. In the LLM lab, raw cross-model error correlations of 0.93–0.98 fall to 0.31–0.36 after removing each model's fitted intercept and slope. Much of apparent monoculture is a shared systematic transformation, which can be learned and undone. The residual is what matters, and the paper models it as \(\sigma_\varepsilon\).</p></details>
     <details><summary>Who is the observer who “knows the mapping”? Is that realistic?</summary><p>It is the standard rational-expectations benchmark: an observer who knows the price law. The point is normative and diagnostic — it says what is recoverable in principle from the price information set, and therefore which disclosures (a stable, knowable mapping; observable execution) preserve informativeness. With at most twelve scenarios per model, the out-of-sample recovery in the lab is a conservative estimate of what an observer with a long track record could learn.</p></details>
-    <details><summary>Why can a worse AI increase research? Isn't that counterintuitive?</summary><p>The research premium includes a behavioral-regret term \(\mathcal B/(2\gamma V)\): the expected cost of trading on a miscalibrated forecast. Worse AI makes AI users worse off and makes research relatively more attractive. In the calibration, full T4 compression raises the premium so much that AI is driven out at baseline research costs; AI returns only when research is expensive. Reductions in AI cost and improvements in AI accuracy therefore move information production in different directions.</p></details>
+<details><summary>Why does the research premium turn?</summary><p>Under pure compression, a smaller quote discrepancy reduces trading gains at first order. The cost of forecast errors starts at second order. At a 50% research share the return to research reaches its minimum at 17.4% compression.</p></details>
     <details><summary>The DeepSeek evidence is three cases. How much can it carry?</summary><p>It is an existence result, not a prevalence estimate. Cases were selected on baseline failure, and the paper says so. What it establishes cannot be undone by sample size: the archived traces show a near-oracle calculation and an empty final answer in the same request. That separation — solving versus delivering — is the operational failure that motivates Proposition 2(b).</p></details>
     <details><summary>Polymarket wallets are not labeled as AI. What does CAD actually measure?</summary><p>Overlap in trading occasions among the largest wallets, net of what unconditional circular-shift randomization delivers. It is a proxy for common non-fundamental flow — what a shared processing technology would generate — not a measure of AI use. Liquidity provision and common news could produce the same sign. The test is of Corollary 2's mechanism, not of AI adoption.</p></details>
     <details><summary>The out-of-sample gains are small. Doesn't that weaken the result?</summary><p>A stable conditional coefficient can coexist with a negligible increment to forecast accuracy; neither estimand identifies fundamental information or trading profitability. The paper reports the H1/H2 contrasts and robustness in full rather than selecting favorable specifications. The H2 high-minus-low CAD difference is negative at every horizon and excludes zero at 2 and 6 hours.</p></details>
@@ -970,8 +985,8 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
   document.getElementById('mVt').textContent=fmt(K.V);
   const msg=document.getElementById('arenaMsg');
   if(S.se>0.001){msg.className='callout hot';msg.innerHTML='<b>Common unpredictable error:</b> it enters order flow exactly like noise trading. The observer can no longer separate it from research information — V rises and the green line loses the truth.';}
-  else if(Math.abs(S.b1-1)>.01||Math.abs(S.b0-1)>.01||S.r>.01){msg.className='callout good';msg.innerHTML='<b>Predictable distortion:</b> the price moves away from the truth and 𝓜 rises, but V is unchanged — the observer inverts the known price law and recovers exactly the same information.';}
-  else{msg.className='callout';msg.innerHTML='<b>Rational AI:</b> no distortion. Now move compression, bias or recycling — then add a common error.';}}
+  else if(Math.abs(S.b1-1)>.01||Math.abs(S.b0-1)>.01||S.r>.01){msg.className='callout good';msg.innerHTML='<b>Predictable distortion:</b> 𝓜 can rise or fall while V stays fixed at a given research share — the observer inverts the known price law and recovers exactly the same information.';}
+  else{msg.className='callout';msg.innerHTML='<b>Rational AI:</b> rational forecasts can still coexist with price error. Now move compression, bias or recycling — then add a common error.';}}
  function init(){st={f:gauss(R),m:0,pp:0,mo:0,ppo:0};recompute();buf=[];for(let i=0;i<160;i++)step();}
  function step(){const c=CAL,Q=1-c.phi*c.phi;st.f=c.phi*st.f+Math.sqrt(Q)*gauss(R);const s=st.f+Math.sqrt(c.R)*gauss(R),u=c.su*gauss(R),e=S.se*gauss(R);
   const z=K.L*(s-st.m)+u+K.wA*e;const p=(1+K.C-K.A)*st.m+K.A*st.pp+K.B*z;const fh=st.m+K.G*z;
@@ -1031,14 +1046,14 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
 
 /* ================= QUIZ ================= */
 (function(){const items=[
- ['Compression of news toward the prior','β₁ < 1',0,'Pricing error rises; informativeness unchanged. A known shrinkage is invertible.'],
- ['Level bias','β₀ ≠ 1',0,'Pricing error rises; informativeness unchanged.'],
+ ['Compression of news toward the prior','β₁ < 1',0,'Pricing error can change while informativeness stays fixed. A known shrinkage is invertible.'],
+ ['Level bias','β₀ ≠ 1',0,'Pricing error can change while informativeness stays fixed.'],
  ['Recycling yesterday\'s price','r > 0',0,'Pricing error changes; informativeness unchanged — the lagged price is public.'],
  ['Abstention at a known rate','q < 1, known',0,'Price impact B changes, but the innovation remains recoverable.'],
  ['Errors independent across AI users','idiosyncratic εⱼₜ',0,'They wash out over a continuum of traders. Harmless.'],
  ['Common unpredictable error','σε > 0',1,'Acts as noise trading with variance w²ₐσ²ε — information is lost (Prop. 2a).'],
  ['Unobserved random execution','random qₜ',1,'The price becomes a Blackwell garbling of the innovation (Prop. 2b).'],
- ['Less original research','lower x',1,'Fewer original signals: V rises (Prop. 1). The only non-AI channel.']];
+ ['Less original research','lower x',1,'Less trading on the shared signal: V rises (Prop. 1). The only non-AI channel.']];
  const grid=document.getElementById('quizGrid');let sc=0,tot=0;
  items.forEach(([t,o,ans,ex])=>{const d=document.createElement('div');d.className='qcard';
   d.innerHTML=`<div class="qinner"><div class="qface"><span class="tag c-ai" style="align-self:flex-start;text-transform:none">${o}</span><h4>${t}</h4><div class="q-btns"><button class="btn" data-a="0">Harmless</button><button class="btn hot" data-a="1">Destroys info</button></div></div><div class="qface back"><div class="verdict"></div><h4 style="margin-top:8px">${t}</h4><p class="small">${ex}</p></div></div>`;
@@ -1062,7 +1077,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
   const m=document.getElementById('choiceMsg');
   if(best&&best.x>=0.999)m.innerHTML='<b>AI is driven out of the market.</b> Its own miscalibration raises the research premium (regret term) so much that every trader researches.';
   else if(best&&!best.stable)m.innerHTML='<b>Only an unstable interior fixed point.</b> Small perturbations push the market away from it.';
-  else if(best)m.innerHTML=`<b>Stable equilibrium with ${(100*(1-best.x)).toFixed(1)}% AI.</b> Make research cheaper or the AI worse to crowd research back in.`;}
+  else if(best)m.innerHTML=`<b>Stable equilibrium with ${(100*(1-best.x)).toFixed(1)}% AI.</b> Try varying the news weight alone to isolate compression.`;}
  function sched(){clearTimeout(timer);timer=setTimeout(draw,30);}
  const bind=(id,lab,key,f,t)=>{const el=document.getElementById(id);el.oninput=()=>{S[key]=f(+el.value);document.getElementById(lab).textContent=t(S[key]);sched();};};
  bind('cB1','lCb1','b1',v=>v/100,v=>v.toFixed(2));bind('cB0','lCb0','b0',v=>v/100,v=>v.toFixed(2));bind('cC','lCc','c',v=>v/100,v=>v.toFixed(2));bind('cA','lCa','cA',v=>v/1000,v=>v.toFixed(3));
@@ -1190,6 +1205,41 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
    ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(l),y);ctx.lineTo(X(u),y);ctx.stroke();ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(X(e),y,6,0,7);ctx.fill();ctx.shadowBlur=0;});
   ctx.fillStyle=COL.mute;ctx.font='11px JetBrains Mono';ctx.textAlign='center';[-0.2,0,0.2,0.4].forEach(v=>ctx.fillText(v.toFixed(1),X(v),h-8));}
  draw();addEventListener('resize',draw);})();
+</script>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id), slider=el('compressionT');
+ let endogenous=true,grid;
+ const single=(x,t)=>{
+  const {G,Z,V,VH,B}=coefs(x,1,1-t,0,0,1);
+  const D=Z*(B-G)**2, E=Z*(t*G)**2;
+  const Delta=(D+V-VH)/(2*CAL.gamma*VH)-(D-E)/(2*CAL.gamma*V);
+  return {x,M:V+D,V,Delta,E};
+ };
+ function evaluate(t){
+  if(!endogenous)return single(.5,t);
+  let lo=0,hi=1;
+  for(let j=0;j<48;j++){let x=(lo+hi)/2;if((single(x,t).Delta+.005)/.3>x)lo=x;else hi=x;}
+  return single((lo+hi)/2,t);
+ }
+ function update(){
+  const i=+slider.value,selected=grid[i],start=grid[0];
+  el('levelT').textContent=(i/200).toFixed(3)+'   ·   β₁ = '+(1-i/200).toFixed(3);
+  el('pureGrid').innerHTML=[['M','Price MSE','#5dd8ff'],['V','Filtering variance','#7cf29c'],['Delta','Research premium','#f6b975']].map(([key,title,col])=>{
+   const a=grid.map(v=>v[key]),min=Math.min(...a),max=Math.max(...a),y=v=>max===min?58:102-88*(v-min)/(max-min);
+   const points=a.map((v,j)=>(8+j*1.4)+','+y(v)).join(' ');
+   const change=a[i]-a[0];
+   return '<div class="card" style="min-width:0"><div class="small">'+title+'</div><div style="font-size:28px;color:'+col+'">'+a[i].toFixed(5)+'</div><svg viewBox="0 0 296 118" width="100%" aria-hidden="true"><path d="M8 '+y(a[0])+'h280" stroke="#8994a7" stroke-dasharray="3 4"/><polyline stroke="'+col+'" points="'+points+'" fill="none" stroke-width="2.5"/><circle cx="'+(8+1.4*i)+'" cy="'+y(a[i])+'" r="5" fill="'+col+'"/></svg><div class="small">'+(change>0?'+':'')+change.toFixed(5)+' vs. '+a[0].toFixed(5)+'</div></div>';
+  }).join('');
+  el('pureRead').textContent=i===0?'Rational benchmark. Increase compression to compare the three outcomes.':!endogenous?'The filter recovers the same information. The premium reaches its minimum near 17.4% compression.':selected.V>start.V&&selected.M<start.M?'The quote is more accurate, yet the price history reveals less. Fewer traders acquire the signal.':selected.V<start.V?'Research exceeds its benchmark share. Filtering uncertainty falls.':'Compare each outcome to the zero-compression benchmark.';
+  let info='Research share '+(100*selected.x).toFixed(3)+'% · Excess forecast MSE '+selected.E.toFixed(6);
+  if(endogenous){const x=selected.x,t=i/200,s=(single(x+1e-6,t).Delta-single(x-1e-6,t).Delta)/6e-7;info+=' · Best-response slope '+s.toFixed(3)+' · '+(Math.abs(s)<1?'Stable':'Unstable')+' under full adjustment.';}
+  el('pureInfo').textContent=info;
+ }
+ function mode(v){endogenous=v;for(const id of ['eqMode','fixedMode']){const active=(id==='eqMode')===v;el(id).setAttribute('aria-pressed',active);el(id).style.borderColor=active?'#5dd8ff':'';}
+ grid=Array.from({length:201},(_,j)=>evaluate(j/200));update();}
+ slider.oninput=update;el('fixedMode').onclick=()=>mode(false);el('eqMode').onclick=()=>mode(true);mode(true);
+})();
 </script>
 </body>
 </html>
